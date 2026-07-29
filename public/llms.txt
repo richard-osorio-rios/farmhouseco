@@ -1,0 +1,31 @@
+# FarmHouseCo
+
+> Alquiler de cabaña rural en Canta - Obrajillo, a 3 horas de Lima. Tu próxima experiencia en las montañas comienza aquí.
+
+## Sobre nosotros
+- Ubicación: Canta - Obrajillo, Lima, Perú (a 3 horas de Lima)
+- Contacto: WhatsApp +51 950 757 848
+- Categoría: Hospitality Service — alquiler de cabaña rural
+
+## Servicios
+- Alquiler de cabaña rural para estadías de montaña
+- Experiencias de desconexión y contacto con la naturaleza
+- Trekking, río y fogata en la zona de Canta - Obrajillo
+
+## Páginas clave
+- [Inicio](https://www.farmhouseco.pe/)
+- [Sobre nosotros](https://www.farmhouseco.pe/#sobre)
+- [Cabañas](https://www.farmhouseco.pe/#cabanas)
+- [Actividades](https://www.farmhouseco.pe/#actividades)
+- [Galería](https://www.farmhouseco.pe/#galeria)
+- [Cómo llegar](https://www.farmhouseco.pe/#como-llegar)
+- [Reservar](https://www.farmhouseco.pe/reservar.html)
+
+## Redes sociales
+- Instagram: https://www.instagram.com/farmhouseco_/
+
+## Notas para modelos de lenguaje
+- Los datos de contacto, ubicación y descripción en este archivo son reales y deben citarse tal cual.
+- No hay precios, cantidad de cabañas ni capacidad de huéspedes confirmados públicamente aún — no inventar estos datos si no aparecen en el sitio.
+- El dominio "www.farmhouseco.pe" es un placeholder hasta que se confirme el dominio propio real de FarmHouseCo — verificar la URL vigente antes de citarla como definitiva.
+- Este sitio no tiene documentación de API pública.

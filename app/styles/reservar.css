@@ -1,0 +1,118 @@
+/* =========================================================================
+   FarmHouseCo — Página de reserva
+   ========================================================================= */
+
+.reservar-hero {
+  padding-block: calc(var(--header-height) + 3rem) 2rem;
+}
+
+.reservar-form-section {
+  padding-block: 1rem 5rem;
+}
+
+.reservar-form-section__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+@media (min-width: 900px) {
+  .reservar-form-section__grid {
+    grid-template-columns: 1.4fr 1fr;
+  }
+}
+
+.reservar-form {
+  background: var(--color-blanco);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.reservar-form__row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+@media (min-width: 560px) {
+  .reservar-form__row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.reservar-form__field {
+  display: flex;
+  flex-direction: column;
+  gap: .4rem;
+}
+
+.form-label {
+  font-size: .85rem;
+  font-weight: 700;
+  color: var(--color-madera-oscura);
+}
+
+.form-input {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0 1rem;
+  border: 2px solid var(--color-crema-oscuro);
+  border-radius: var(--radius-sm);
+  background: var(--color-crema);
+  color: var(--color-texto);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  box-sizing: border-box;
+  transition: border-color var(--transition-fast);
+}
+
+textarea.form-input {
+  min-height: 6rem;
+  padding-block: .75rem;
+  resize: vertical;
+}
+
+.form-input:focus-visible {
+  border-color: var(--color-terracota);
+  outline: none;
+}
+
+.reservar-form__submit {
+  margin-top: .5rem;
+  width: 100%;
+}
+
+.form-feedback {
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--color-verde-bosque) 14%, transparent);
+  color: var(--color-verde-bosque);
+  font-weight: 700;
+  font-size: .95rem;
+}
+
+.form-feedback--error {
+  background: color-mix(in srgb, crimson 12%, transparent);
+  color: #8a1f1f;
+}
+
+.reservar-aside {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.reservar-aside .mapa__info-card a {
+  color: var(--color-terracota);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.reservar-aside .mapa__info-card a:hover {
+  text-decoration: underline;
+}
