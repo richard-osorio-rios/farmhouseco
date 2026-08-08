@@ -1,72 +1,268 @@
 /* =========================================================================
-   FarmHouseCo — Sistema de diseño (tokens)
-   Paleta rústica de campo/montaña: tierra, madera, verde bosque, crema.
-   Tipografía cálida: serif artesanal para títulos + sans-serif redondeada
-   para cuerpo de texto. Todo el sitio consume estas variables — cambiar
-   un valor aquí actualiza el sitio completo.
+   FARMHOUSECO — LUXURY HOSPITALITY DESIGN SYSTEM
+   Basado en el análisis de Bruma Wine Resort y AWASI Experiences.
+   Minimalismo refinado: blanco, neutrales cálidos, acento oro, esquinas
+   rectas, diseño plano y whitespace generoso.
 
-   Migrado 1:1 desde farmhouseco/css/tokens.css. Las fuentes ahora se
-   cargan con next/font (ver app/layout.tsx) en vez de Google Fonts por
-   CDN; --font-heading/--font-body apuntan a las variables que inyecta
-   next/font, manteniendo el mismo nombre de token.
+   ESTRUCTURA
+   §1  Paleta          §5  Componentes
+   §2  Tipografía      §6  Transiciones
+   §3  Espaciado       §7  Sombras
+   §4  Layout          §8  Z-index
+   §9  Alias heredados — nombres en español del sistema anterior. NO son
+       decorativos: admin/css/admin.css consume 22 de ellos y no se toca.
+       Apuntan a los tokens de arriba, así que el panel adopta el estilo
+       nuevo por cascada.
+
+   REGLA DE CONTRASTE (importante)
+   Los acentos del sistema no pasan AA como texto sobre blanco:
+     --color-accent-gold  #D4AF37 → 2.10:1   solo decorativo
+     --color-accent-earth #A0826D → 3.55:1   solo texto grande (≥24px)
+     --color-text-light   #9B9B9B → 2.79:1   solo decorativo / deshabilitado
+   Para TEXTO en oro usar siempre --color-accent-gold-text (#8C6A24, 4.99:1).
    ========================================================================= */
 
 :root {
-  /* ---------- Color: base cálida ---------- */
-  --color-crema: #faf4ea;
-  --color-crema-oscuro: #f0e4d0;
-  --color-blanco: #fffdf9;
+  /* ── §1 PALETA ────────────────────────────────────────────────────── */
 
-  /* ---------- Color: madera / tierra ---------- */
-  --color-madera: #6f4a2f;
-  --color-madera-oscura: #4a3120;
-  --color-madera-clara: #a9784f;
+  /* Fondos */
+  --color-bg-primary: #FFFFFF;        /* Blanco puro (AWASI) */
+  --color-bg-secondary: #F9F7F4;      /* Off-white cálido */
+  --color-bg-tertiary: #F5F1E8;       /* Cream (Bruma) */
+  --color-bg-dark: #2C2C2C;           /* Charcoal para secciones oscuras */
 
-  /* ---------- Color: acentos naturales ---------- */
-  --color-terracota: #c1673e;
-  --color-terracota-oscura: #a3542f;
-  --color-verde-bosque: #4b5e40;
-  --color-verde-musgo: #6b7f5e;
+  /* Texto */
+  --color-text-primary: #1A1A1A;      /* Near-black — 18.1:1 sobre blanco */
+  --color-text-secondary: #6B6B6B;    /* Body secundario — 5.30:1, pasa AA */
+  --color-text-light: #9B9B9B;        /* 2.79:1 — NO usar como texto */
+  --color-text-inverse: #FFFFFF;
 
-  /* ---------- Color: texto ---------- */
-  --color-texto: #3a2e22;
-  --color-texto-muted: #6b5d4f;
-  --color-texto-inverso: #fffdf9;
+  /* Acentos */
+  --color-accent-gold: #D4AF37;       /* Oro — filetes, bordes, hover */
+  --color-accent-gold-text: #8C6A24;  /* Oro legible — 4.99:1 sobre blanco */
+  --color-accent-gold-deep: #6E5219;  /* Oro hover sobre superficie clara */
+  --color-accent-earth: #A0826D;      /* Taupe cálido — 3.55:1, texto grande */
+  --color-accent-sage: #9B8B7D;
+  --color-accent-warm: #C9A961;
 
-  /* ---------- Tipografía (next/font, ver layout.tsx) ---------- */
-  --font-heading: var(--font-fraunces), 'Georgia', serif;
-  --font-body: var(--font-nunito-sans), 'Segoe UI', sans-serif;
+  /* Bordes y separadores */
+  --color-border-light: #E8E4DE;      /* Beige claro — el filete por defecto */
+  --color-border-medium: #EFEFEF;
+  --color-border-dark: #D0CCC5;
+  --color-border-inverse: rgba(255, 255, 255, .18);
 
-  /* ---------- Bordes y radios ---------- */
-  --radius-sm: .6rem;
-  --radius-md: 1.1rem;
-  --radius-lg: 1.85rem;
-  --radius-pill: 999px;
+  /* Estados interactivos */
+  --color-hover: #F5F1E8;
+  --color-focus: #A0826D;
+  --color-active: #2C2C2C;
 
-  /* ---------- Sombras cálidas (nunca gris frío) ---------- */
-  --shadow-sm: 0 2px 10px rgba(74, 49, 32, .12);
-  --shadow-md: 0 14px 32px -10px rgba(74, 49, 32, .24);
-  --shadow-lg: 0 26px 55px -18px rgba(74, 49, 32, .32);
+  /* Overlays */
+  --overlay-light: rgba(0, 0, 0, .15);
+  --overlay-dark: rgba(0, 0, 0, .25);
+  --overlay-medium: rgba(0, 0, 0, .35);
 
-  /* ---------- Layout ---------- */
-  --container-max: 1200px;
-  --container-padding: 1.25rem;
-  --section-padding: clamp(3.5rem, 8vw, 6rem);
+  /* ── §2 TIPOGRAFÍA ────────────────────────────────────────────────── */
+
+  /* Las familias las inyecta next/font desde app/layout.tsx como variables
+     CSS (--font-playfair / --font-inter): no se nombran aquí ni se cargan
+     por <link>, para que Next las auto-hospede y evite el FOUT. */
+  --font-serif: var(--font-playfair), Georgia, serif;
+  --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  --font-size-xs: .75rem;
+  --font-size-sm: .875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.375rem;
+  --font-size-2xl: 1.75rem;
+  --font-size-3xl: 2.25rem;
+  --font-size-4xl: 3rem;
+
+  /* Escalas fluidas: los tres puntos del sistema (mobile/tablet/desktop)
+     resueltos con clamp, sin media queries que mantener por separado. */
+  --font-size-h1: clamp(2.25rem, 5.5vw, 3.5rem);   /* 36 → 56px */
+  --font-size-h2: clamp(1.75rem, 4vw, 2.75rem);    /* 28 → 44px */
+  --font-size-h3: clamp(1.25rem, 2vw, 1.5rem);
+
+  --letter-spacing-tight: .025em;
+  --letter-spacing-normal: .035em;
+  --letter-spacing-loose: .05em;
+  --letter-spacing-extra: .08em;
+
+  --line-height-tight: 1.2;
+  --line-height-normal: 1.6;
+  --line-height-relaxed: 1.8;
+
+  --font-weight-light: 300;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* ── §3 ESPACIADO ─────────────────────────────────────────────────── */
+
+  --spacing-1: .5rem;
+  --spacing-2: 1rem;
+  --spacing-3: 1.5rem;
+  --spacing-4: 2rem;
+  --spacing-5: 2.5rem;
+  --spacing-6: 3rem;
+  --spacing-7: 3.5rem;
+  --spacing-8: 4rem;
+  --spacing-9: 4.5rem;
+  --spacing-10: 5rem;
+  --spacing-12: 6rem;
+  --spacing-14: 7rem;
+  --spacing-16: 8rem;
+
+  --section-padding: clamp(3rem, 7vw, 5rem);   /* 48 → 80px */
+  --section-gap: clamp(2rem, 4vw, 3rem);
+
+  /* ── §4 LAYOUT ────────────────────────────────────────────────────── */
+
+  --container-width-sm: 640px;
+  --container-width-md: 768px;
+  --container-width-lg: 1024px;
+  --container-width-xl: 1200px;
+  --container-width-2xl: 1400px;
+  --container-max-width: var(--container-width-xl);
+
+  --container-padding: 1.5rem;
+  --gap-grid: 1.5rem;
   --header-height: 5rem;
 
-  /* ---------- Transiciones ---------- */
-  --transition-fast: .2s ease;
-  --transition-medium: .35s ease;
+  /* ── §5 COMPONENTES ───────────────────────────────────────────────── */
+
+  --btn-padding-y: .75rem;
+  --btn-padding-x: 2rem;
+  --btn-border-width: 1px;
+  --btn-border-radius: 0;
+  --btn-font-size: var(--font-size-sm);
+  --btn-font-weight: var(--font-weight-semibold);
+  --btn-letter-spacing: var(--letter-spacing-extra);
+
+  --card-padding: 2rem;
+  --card-border-width: 1px;
+  --card-border-color: var(--color-border-light);
+  --card-border-radius: 0;
+  --card-shadow: none;
+
+  --input-padding-y: .75rem;
+  --input-padding-x: 1rem;
+  --input-border-width: 1px;
+  --input-border-color: var(--color-border-dark);
+  --input-border-focus: var(--color-accent-earth);
+  --input-bg: var(--color-bg-primary);
+  --input-font-size: var(--font-size-base);  /* 16px: sin zoom en iOS */
+  --input-border-radius: 0;
+
+  /* Filete de 1px: en diseño plano sustituye a la sombra como forma de
+     separar superficies. */
+  --hairline: 1px solid var(--color-border-light);
+
+  /* Chevrones de navegación, trazo 1.5. Se consumen como mask-image, así que
+     el stroke solo aporta forma (la máscara usa el canal alfa) y el color lo
+     pone quien los usa vía background-color. */
+  --chevron-left: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 19 8 12l7-7'/%3E%3C/svg%3E");
+  --chevron-right: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 5 7 7-7 7'/%3E%3C/svg%3E");
+
+  /* ── §6 TRANSICIONES ──────────────────────────────────────────────── */
+
+  --duration-fast: .2s;
+  --duration-normal: .3s;
+  --duration-slow: .4s;
+  --duration-slower: .6s;
+
+  --ease-in-out: cubic-bezier(.4, 0, .2, 1);
+  --ease-custom: cubic-bezier(.25, .46, .45, .94);
+
+  --transition-smooth: all var(--duration-normal) var(--ease-in-out);
+  --transition-color: color var(--duration-fast) var(--ease-in-out);
+  --transition-opacity: opacity var(--duration-normal) var(--ease-in-out);
+  --transition-transform: transform var(--duration-normal) var(--ease-in-out);
+
+  /* ── §7 SOMBRAS ───────────────────────────────────────────────────── */
+  /* Reservadas a lo que flota de verdad: modal, menú, botón flotante.
+     Las superficies en reposo usan --hairline. */
+
+  --shadow-none: none;
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, .08);
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, .1);
+  --shadow-md: 0 4px 8px rgba(0, 0, 0, .12);
+  --shadow-lg: 0 8px 16px rgba(0, 0, 0, .15);
+
+  /* ── §8 Z-INDEX ───────────────────────────────────────────────────── */
+
+  --z-hide: -1;
+  --z-base: 0;
+  --z-dropdown: 10;
+  --z-sticky: 20;
+  --z-fixed: 30;
+  --z-menu: 90;
+  --z-menu-close: 92;
+  --z-modal: 100;
+  --z-tooltip: 110;
+  --z-notification: 120;
+
+  /* ── §9 ALIAS HEREDADOS ───────────────────────────────────────────── */
+  /* Nombres del sistema rústico anterior. admin/css/admin.css los usa y no
+     se edita en este cambio: al apuntarlos aquí, el panel adopta la paleta
+     luxury sin tocar una línea suya. */
+
+  --color-blanco: var(--color-bg-primary);
+  --color-crema: var(--color-bg-secondary);
+  --color-crema-oscuro: var(--color-bg-tertiary);
+  --color-madera: var(--color-accent-earth);
+  --color-madera-oscura: var(--color-text-primary);
+  --color-madera-clara: var(--color-border-dark);
+  --color-terracota: var(--color-accent-gold-text);
+  --color-terracota-oscura: var(--color-accent-gold-deep);
+  --color-verde-bosque: var(--color-accent-earth);
+  --color-verde-musgo: var(--color-accent-sage);
+  --color-texto: var(--color-text-primary);
+  --color-texto-muted: var(--color-text-secondary);
+  --color-texto-inverso: var(--color-text-inverse);
+  --color-oro: var(--color-accent-gold);
+  --color-oro-oscuro: var(--color-accent-gold-text);
+  --color-borde: var(--color-border-light);
+  --color-borde-fuerte: var(--color-border-dark);
+  --color-borde-inverso: var(--color-border-inverse);
+
+  --font-heading: var(--font-serif);
+  --font-body: var(--font-sans);
+
+  /* Esquinas rectas en todo el sistema: --radius-pill deja de ser píldora
+     a propósito (afecta a los badges de estado del panel). */
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-pill: 0;
+
+  --container-max: var(--container-max-width);
+  --transition-fast: var(--duration-fast) var(--ease-in-out);
+  --transition-medium: var(--duration-normal) var(--ease-in-out);
+  --transition-slow: var(--duration-slow) var(--ease-custom);
+
+  --tracking-eyebrow: var(--letter-spacing-extra);
+  --tracking-nav: var(--letter-spacing-extra);
+  --tracking-btn: var(--letter-spacing-extra);
+  --tracking-title: var(--letter-spacing-tight);
+  --leading-title: var(--line-height-tight);
+  --leading-body: var(--line-height-relaxed);
 }
 
-@media (min-width: 768px) {
+/* Escalado del ritmo horizontal en los tres breakpoints del sistema */
+
+@media screen and (min-width: 768px) {
   :root {
     --container-padding: 2rem;
+    --gap-grid: 2rem;
   }
 }
 
-@media (min-width: 1280px) {
+@media screen and (min-width: 1024px) {
   :root {
-    --container-padding: 2.5rem;
+    --container-padding: 3rem;
+    --gap-grid: 2.5rem;
   }
 }

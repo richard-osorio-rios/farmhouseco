@@ -1,21 +1,27 @@
 /* =========================================================================
-   FarmHouseCo — Panel interno (reservas). Reutiliza los tokens --color-*
-   y componentes (.btn, .card, .icon-badge, .form-label, .form-input,
-   .form-feedback, .modal-*) del sitio público. Aquí solo va lo propio del
-   panel: layout de login y dashboard.
+   FarmHouseCo — Panel interno (login + reservas)
+   Reutiliza los tokens y componentes del sitio público (.btn, .form-label,
+   .form-input, .form-feedback, .modal-*, .section-eyebrow, .section-heading).
+   Aquí solo va lo propio del panel.
+
+   No se declara un set de variables paralelo: todo consume los tokens de
+   css/tokens.css, así que un cambio de paleta arrastra también al panel.
    ========================================================================= */
 
 :root {
-  --estado-pendiente-bg: #fdf1da;
-  --estado-pendiente-fg: #8a5a00;
-  --estado-confirmada-bg: #e1f0dc;
-  --estado-confirmada-fg: #3f6b2e;
-  --estado-cancelada-bg: #fbe4e0;
-  --estado-cancelada-fg: #9a3324;
+  /* Estados de reserva. Cada par fondo/texto pasa AA sobre su propio fondo:
+     confirmada 5.5:1, pendiente 5.7:1, cancelada 7.0:1. El oro de marca
+     (#D4AF37) da 2.1:1 y por eso no pinta ninguna de estas etiquetas. */
+  --estado-pendiente-bg: #faf4e4;
+  --estado-pendiente-fg: #7a5a12;
+  --estado-confirmada-bg: #edf2ee;
+  --estado-confirmada-fg: #3a6b47;
+  --estado-cancelada-bg: #fbeae7;
+  --estado-cancelada-fg: #8f2e22;
 }
 
 body {
-  background: var(--color-crema-oscuro);
+  background: var(--color-bg-secondary);
 }
 
 /* ---------- Login ---------- */
@@ -26,63 +32,68 @@ body {
   align-items: center;
   justify-content: center;
   padding: clamp(1.5rem, 5vw, 3rem);
-  background: linear-gradient(160deg, var(--color-crema-oscuro) 0%, var(--color-crema) 60%);
+  background: var(--color-bg-secondary);
 }
 
 .admin-auth__card {
   width: 100%;
-  max-width: 380px;
-  background: var(--color-blanco);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-lg);
-  padding: clamp(2rem, 5vw, 2.75rem);
+  max-width: 400px;
+  background: var(--color-bg-primary);
+  border: var(--hairline);
+  border-top: 2px solid var(--color-accent-gold);
+  padding: clamp(2rem, 5vw, 3rem);
   text-align: center;
 }
 
 .admin-auth__logo {
   display: block;
-  font-family: var(--font-heading);
-  font-size: 1.6rem;
-  font-weight: 900;
-  color: var(--color-madera-oscura);
+  font-family: var(--font-serif);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--letter-spacing-tight);
+  color: var(--color-text-primary);
   text-decoration: none;
-  margin-bottom: .5rem;
+  margin-bottom: 1rem;
 }
 
 .admin-auth__title {
-  font-size: 1.4rem;
-  margin: 0 0 .5rem;
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-normal);
+  margin: 0 0 .75rem;
 }
 
 .admin-auth__hint {
-  font-size: .9rem;
-  color: var(--color-texto-muted);
-  margin: 0 0 1.75rem;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-light);
+  color: var(--color-text-secondary);
+  margin: 0 0 2rem;
 }
 
 .admin-auth__field {
   text-align: left;
-  margin-bottom: 1.15rem;
+  margin-bottom: 1.25rem;
 }
 
 .admin-auth__submit {
   width: 100%;
-  margin-bottom: 1rem;
+  margin-bottom: 1.25rem;
 }
 
 .admin-auth__back {
   display: inline-flex;
   align-items: center;
-  gap: .4rem;
-  margin-top: .5rem;
-  color: var(--color-texto-muted);
-  font-size: .85rem;
-  font-weight: 700;
+  gap: .5rem;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-spacing-extra);
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
   text-decoration: none;
+  transition: color var(--duration-slow) var(--ease-in-out);
 }
 
 .admin-auth__back:hover {
-  color: var(--color-terracota);
+  color: var(--color-accent-gold-text);
 }
 
 /* ---------- Shell del dashboard ---------- */
@@ -94,35 +105,38 @@ body {
 .admin-header {
   position: sticky;
   top: 0;
-  z-index: 20;
+  z-index: var(--z-sticky);
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  min-height: 4.5rem;
-  padding-inline: clamp(1rem, 4vw, 2rem);
-  background: var(--color-blanco);
-  box-shadow: var(--shadow-sm);
+  min-height: 5rem;
+  padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+  background: var(--color-bg-primary);
+  border-bottom: var(--hairline);
 }
 
 .admin-header__brand {
   display: flex;
   flex-direction: column;
-  line-height: 1.2;
+  gap: .3rem;
+  line-height: 1.1;
 }
 
 .admin-header__brand strong {
-  font-family: var(--font-heading);
-  font-size: 1.25rem;
-  color: var(--color-madera-oscura);
+  font-family: var(--font-serif);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--letter-spacing-tight);
+  color: var(--color-text-primary);
 }
 
 .admin-header__brand span {
-  font-size: .68rem;
-  font-weight: 800;
-  letter-spacing: .06em;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--letter-spacing-extra);
   text-transform: uppercase;
-  color: var(--color-terracota);
+  color: var(--color-accent-gold-text);
 }
 
 .admin-header__right {
@@ -131,19 +145,54 @@ body {
   gap: 1rem;
 }
 
+/* En pantallas estrechas la marca y el botón no caben en una fila: sin esto
+   "Cerrar sesión", en versalitas, parte en dos líneas dentro del botón. */
+@media screen and (max-width: 480px) {
+  .admin-header {
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: .85rem;
+    padding-block: 1rem;
+  }
+
+  .admin-header__right {
+    width: 100%;
+  }
+
+  .admin-header__right .btn {
+    width: 100%;
+  }
+}
+
 .admin-main {
-  max-width: 1200px;
+  max-width: var(--container-max-width);
   margin-inline: auto;
-  padding: clamp(1.25rem, 4vw, 2.5rem);
+  padding: clamp(2rem, 5vw, 3.5rem) clamp(1.25rem, 4vw, 2.5rem);
 }
 
+/* Cabecera de sección: filete oro completo, con el título a la izquierda y
+   el descriptor a la derecha. */
 .admin-main__intro {
-  margin-bottom: clamp(1.5rem, 3vw, 2rem);
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--color-accent-gold);
 }
 
-/* Añadido en la migración (no existía en el admin.css original): fila con
-   el título a la izquierda y la acción de registro manual a la derecha,
-   usando los mismos tokens/espaciados que el resto del panel. */
+.admin-main__title-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.admin-main__intro .section-heading {
+  margin: 0;
+  max-width: none;
+}
+
+/* Variante de la versión Next: el intro lleva además el botón de "registrar
+   reserva manualmente" a la derecha. No existe en el proyecto vanilla. */
 .admin-main__intro--con-accion {
   display: flex;
   flex-wrap: wrap;
@@ -152,69 +201,90 @@ body {
   gap: 1rem;
 }
 
+.admin-main__badge {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--letter-spacing-extra);
+  text-transform: uppercase;
+  color: var(--color-accent-gold-text);
+}
+
 /* ---------- Tarjetas resumen ---------- */
 
 .admin-stats {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1rem;
-  margin-bottom: clamp(1.5rem, 3vw, 2rem);
+  gap: var(--gap-grid);
+  margin-bottom: clamp(2rem, 4vw, 3rem);
 }
 
-@media (min-width: 640px) {
+@media screen and (min-width: 640px) {
   .admin-stats {
     grid-template-columns: repeat(3, 1fr);
   }
 }
 
+/* Son <button>: cada tarjeta aplica su propio filtro a la tabla. */
 .admin-stat-card {
   position: relative;
   width: 100%;
-  border: none;
   font: inherit;
   text-align: left;
   cursor: pointer;
-  background: var(--color-blanco);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-sm);
-  padding: 1.35rem 1.5rem;
+  background: var(--color-bg-primary);
+  border: var(--hairline);
+  padding: 2rem;
   display: flex;
   align-items: center;
-  gap: 1rem;
-  overflow: hidden;
-  transition: box-shadow var(--transition-fast), transform var(--transition-fast);
+  gap: 1.5rem;
+  transition: border-color var(--duration-slow) var(--ease-in-out),
+              background-color var(--duration-slow) var(--ease-in-out);
 }
 
 .admin-stat-card::before {
   content: "";
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: .25rem;
-  background: var(--color-terracota);
+  top: -1px;
+  left: -1px;
+  right: -1px;
+  height: 2px;
+  background: var(--color-accent-gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--duration-slow) var(--ease-in-out);
 }
 
 .admin-stat-card:hover {
-  box-shadow: var(--shadow-md);
-  transform: translateY(-2px);
+  border-color: var(--color-accent-gold);
+}
+
+.admin-stat-card:hover::before,
+.admin-stat-card--active::before {
+  transform: scaleX(1);
 }
 
 .admin-stat-card--active {
-  box-shadow: 0 0 0 2px var(--color-terracota), var(--shadow-md);
+  border-color: var(--color-accent-gold);
+  background: var(--color-bg-tertiary);
 }
 
 .admin-stat-card__value {
-  font-size: 1.85rem;
-  font-weight: 800;
-  color: var(--color-madera-oscura);
+  display: block;
+  font-family: var(--font-serif);
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-normal);
+  color: var(--color-text-primary);
   line-height: 1;
+  margin-bottom: .5rem;
 }
 
 .admin-stat-card__label {
-  font-size: .82rem;
-  font-weight: 700;
-  color: var(--color-texto-muted);
+  display: block;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--letter-spacing-normal);
+  color: var(--color-text-secondary);
+  line-height: 1.5;
 }
 
 /* ---------- Filtros ---------- */
@@ -222,48 +292,44 @@ body {
 .admin-filters {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1rem;
-  background: var(--color-blanco);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-sm);
-  padding: 1.25rem;
-  margin-bottom: 1.5rem;
+  gap: 1.25rem;
+  background: var(--color-bg-primary);
+  border: var(--hairline);
+  padding: 2rem;
+  margin-bottom: var(--gap-grid);
 }
 
-@media (min-width: 700px) {
+@media screen and (min-width: 700px) {
   .admin-filters {
-    grid-template-columns: repeat(2, 1fr) repeat(2, 1fr);
+    grid-template-columns: repeat(2, 1fr);
     align-items: end;
   }
 }
 
-@media (min-width: 1024px) {
+@media screen and (min-width: 1024px) {
   .admin-filters {
     grid-template-columns: repeat(4, 1fr) auto;
+  }
+
+  .admin-filters__actions {
+    grid-column: 5;
   }
 }
 
 .admin-filters__actions {
   display: flex;
   align-items: center;
-  gap: 1.25rem;
+  gap: .75rem;
   flex-wrap: wrap;
-}
-
-@media (min-width: 1024px) {
-  .admin-filters__actions {
-    grid-column: 5;
-  }
 }
 
 /* ---------- Tabla ---------- */
 
 .admin-table-wrap {
-  background: var(--color-blanco);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-sm);
-  overflow: hidden;
-  margin-bottom: 1.5rem;
+  background: var(--color-bg-primary);
+  border: var(--hairline);
+  overflow-x: auto;
+  margin-bottom: var(--gap-grid);
 }
 
 .admin-table {
@@ -273,29 +339,45 @@ body {
 
 .admin-table th {
   text-align: left;
-  font-size: .78rem;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
   text-transform: uppercase;
-  letter-spacing: .04em;
-  color: var(--color-texto-muted);
-  padding: 1rem 1.25rem;
-  background: color-mix(in srgb, var(--color-terracota) 6%, var(--color-blanco));
-  border-bottom: 1px solid var(--color-crema-oscuro);
+  letter-spacing: var(--letter-spacing-extra);
+  color: var(--color-text-secondary);
+  padding: 1.1rem 1rem;
+  background: var(--color-bg-tertiary);
+  border-bottom: var(--hairline);
+  white-space: nowrap;
 }
 
 .admin-table td {
-  padding: 1rem 1.25rem;
-  border-bottom: 1px solid var(--color-crema-oscuro);
-  font-size: .9rem;
-  color: var(--color-texto);
+  padding: 1.1rem 1rem;
+  border-bottom: var(--hairline);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-primary);
   vertical-align: middle;
+}
+
+/* Fechas y número de huéspedes nunca deben partirse: en versalitas la
+   columna de acciones es ancha y, sin esto, "2026-08-09" cae en dos líneas. */
+@media screen and (min-width: 768px) {
+  .admin-table td:nth-child(3),
+  .admin-table td:nth-child(4),
+  .admin-table td:nth-child(5) {
+    white-space: nowrap;
+  }
 }
 
 .admin-table tbody tr:last-child td {
   border-bottom: none;
 }
 
+.admin-table tbody tr {
+  transition: background-color var(--duration-normal) var(--ease-in-out);
+}
+
 .admin-table tbody tr:hover {
-  background: color-mix(in srgb, var(--color-terracota) 4%, var(--color-blanco));
+  background: var(--color-bg-secondary);
 }
 
 .admin-table__col-acciones {
@@ -312,31 +394,34 @@ body {
 .admin-table__guest {
   display: flex;
   align-items: center;
-  gap: .65rem;
+  gap: .85rem;
 }
 
+/* Iniciales sobre charcoal (15.9:1). El oro de marca como fondo con texto
+   blanco daría 2.1:1. */
 .admin-avatar {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 2.1rem;
-  height: 2.1rem;
-  border-radius: 50%;
-  background: color-mix(in srgb, var(--color-terracota) 16%, transparent);
-  color: var(--color-terracota-oscura);
-  font-size: .74rem;
-  font-weight: 800;
+  width: 2.4rem;
+  height: 2.4rem;
+  background: var(--color-bg-dark);
+  color: var(--color-text-inverse);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: .04em;
   flex-shrink: 0;
 }
 
 .admin-badge {
   display: inline-flex;
   align-items: center;
-  gap: .4rem;
-  padding: .3rem .75rem;
-  border-radius: var(--radius-pill);
-  font-size: .78rem;
-  font-weight: 700;
+  gap: .5rem;
+  padding: .4rem .85rem;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-spacing-normal);
+  text-transform: uppercase;
   white-space: nowrap;
 }
 
@@ -346,64 +431,78 @@ body {
   height: .4rem;
   border-radius: 50%;
   background: currentColor;
+  flex-shrink: 0;
 }
 
 .admin-badge--pendiente { background: var(--estado-pendiente-bg); color: var(--estado-pendiente-fg); }
 .admin-badge--confirmada { background: var(--estado-confirmada-bg); color: var(--estado-confirmada-fg); }
 .admin-badge--cancelada { background: var(--estado-cancelada-bg); color: var(--estado-cancelada-fg); }
 
+/* Botones de fila y de paginación. dashboard.js los escribe con el texto en
+   caja normal ("Ver detalle", "Confirmar", "Anterior"): las versalitas las
+   pone el CSS, para no tener que tocar el JS. */
 .admin-btn-sm {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: .4rem;
-  min-height: 2.75rem;
-  padding: 0 .9rem;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--color-crema-oscuro);
-  background: var(--color-blanco);
-  color: var(--color-texto);
-  font-size: .82rem;
-  font-weight: 700;
+  gap: .5rem;
+  min-height: 2.4rem;
+  padding: 0 .8rem;
+  border: 1px solid var(--color-border-dark);
+  background: transparent;
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-spacing-extra);
+  text-transform: uppercase;
   cursor: pointer;
-  transition: background-color var(--transition-fast);
+  transition: border-color var(--duration-slow) var(--ease-in-out),
+              color var(--duration-slow) var(--ease-in-out),
+              background-color var(--duration-slow) var(--ease-in-out);
 }
 
 .admin-btn-sm:hover {
-  background: var(--color-crema-oscuro);
+  border-color: var(--color-accent-gold);
+  color: var(--color-accent-gold-text);
 }
 
 .admin-btn-sm:disabled {
-  opacity: .5;
+  opacity: .45;
   cursor: not-allowed;
 }
 
 .admin-btn-sm--primary {
-  border-color: var(--color-terracota);
-  background: var(--color-terracota);
-  color: #fff;
+  border-color: var(--color-bg-dark);
+  background: var(--color-bg-dark);
+  color: var(--color-text-inverse);
 }
 
 .admin-btn-sm--primary:hover {
-  background: var(--color-terracota-oscura);
+  border-color: var(--color-accent-gold);
+  background: var(--color-accent-gold);
+  color: var(--color-text-primary);
 }
 
 .admin-empty {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: .75rem;
+  gap: 1rem;
   text-align: center;
-  padding: 3.5rem 1.5rem;
-  color: var(--color-texto-muted);
+  padding: 4rem 1.5rem;
+  color: var(--color-text-secondary);
+  font-weight: var(--font-weight-light);
 }
 
 .admin-empty i {
   font-size: 2rem;
-  color: var(--color-crema-oscuro);
+  color: var(--color-border-dark);
 }
 
-@media (max-width: 767px) {
+/* En móvil la tabla se convierte en fichas apiladas; cada celda muestra su
+   encabezado con el data-label que escribe dashboard.js. */
+@media screen and (max-width: 767px) {
   .admin-table thead {
     display: none;
   }
@@ -414,8 +513,8 @@ body {
   }
 
   .admin-table tr {
-    padding: 1rem 1.1rem;
-    border-bottom: 1px solid var(--color-crema-oscuro);
+    padding: 1.25rem;
+    border-bottom: var(--hairline);
   }
 
   .admin-table td {
@@ -423,22 +522,23 @@ body {
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    padding: .45rem 0;
+    padding: .5rem 0;
     border: none;
   }
 
   .admin-table td::before {
     content: attr(data-label);
-    font-size: .78rem;
-    font-weight: 700;
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
     text-transform: uppercase;
-    letter-spacing: .03em;
-    color: var(--color-texto-muted);
+    letter-spacing: var(--letter-spacing-extra);
+    color: var(--color-text-secondary);
+    flex-shrink: 0;
   }
 
   .admin-table__acciones-cell {
     justify-content: flex-start;
-    padding-top: .75rem;
+    padding-top: 1rem;
   }
 }
 
@@ -448,52 +548,56 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 1rem;
-  font-size: .85rem;
-  color: var(--color-texto-muted);
+  gap: 1.25rem;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--letter-spacing-normal);
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
 }
 
 .admin-modal {
-  border-top: 4px solid var(--color-terracota);
+  border-top: 2px solid var(--color-accent-gold);
 }
 
 .admin-modal .modal-cabin__body {
-  padding-top: 1.75rem;
+  padding-top: 2rem;
 }
 
 .admin-modal__grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 1rem;
-  margin: 0 0 1.5rem;
+  gap: 1.5rem;
+  margin: 0 0 2rem;
 }
 
 .admin-modal__grid dt {
-  font-size: .75rem;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
   text-transform: uppercase;
-  letter-spacing: .03em;
-  color: var(--color-texto-muted);
-  margin-bottom: .2rem;
+  letter-spacing: var(--letter-spacing-extra);
+  color: var(--color-text-secondary);
+  margin-bottom: .35rem;
 }
 
 .admin-modal__grid dd {
   margin: 0;
-  font-size: .92rem;
-  font-weight: 600;
-  color: var(--color-texto);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-primary);
   word-break: break-word;
 }
 
 .admin-modal__grid dd.admin-modal__full {
   grid-column: 1 / -1;
-  font-weight: 500;
+  font-weight: var(--font-weight-light);
+  line-height: var(--line-height-relaxed);
 }
 
 .admin-modal__field {
-  margin-bottom: 1.15rem;
+  margin-bottom: 1.5rem;
 }
 
 .admin-modal__save {
   width: 100%;
-  margin-bottom: .75rem;
+  margin-bottom: 1rem;
 }

@@ -1,6 +1,7 @@
 /* =========================================================================
    FarmHouseCo — Estilos por sección
-   Breakpoints: 375px (móvil chico), 768px (tablet), 1280px (desktop).
+   Breakpoints del sistema: 375px (móvil), 768px (tablet), 1024px (desktop),
+   1280px (desktop grande).
    ========================================================================= */
 
 /* ---------- Hero (Swiper) ---------- */
@@ -8,7 +9,7 @@
 .hero {
   position: relative;
   height: 100svh;
-  min-height: 32rem;
+  min-height: 34rem;
   overflow: hidden;
 }
 
@@ -28,10 +29,19 @@
   object-fit: cover;
 }
 
+/* Overlay contenido: la fotografía es la protagonista, el velo solo asegura
+   el contraste del texto. Se refuerza por encima del 0.25–0.35 del sistema
+   porque estas fotos son muy claras (roca y cielo) y el párrafo de apoyo,
+   en peso 300, quedaba ilegible sobre las zonas quemadas. */
 .hero-slide__overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(58, 46, 34, .35) 0%, rgba(58, 46, 34, .55) 60%, rgba(58, 46, 34, .78) 100%);
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, .42) 0%,
+    rgba(0, 0, 0, .32) 45%,
+    rgba(0, 0, 0, .55) 100%
+  );
 }
 
 .hero__content {
@@ -43,7 +53,7 @@
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 0 1.25rem;
+  padding: 0 var(--container-padding);
   pointer-events: none;
 }
 
@@ -52,24 +62,44 @@
 }
 
 .hero__eyebrow {
-  color: var(--color-crema);
-  opacity: .9;
+  justify-content: center;
+  color: var(--color-text-inverse);
+  margin-bottom: 1.75rem;
+}
+
+.hero__eyebrow::before,
+.hero__eyebrow::after {
+  content: "";
+  width: 2.5rem;
+  height: 1px;
+  background: var(--color-accent-gold);
+  flex-shrink: 0;
+}
+
+/* En móvil el texto salta a dos líneas y los filetes quedan descolgados */
+@media screen and (max-width: 767px) {
+  .hero__eyebrow::before,
+  .hero__eyebrow::after {
+    display: none;
+  }
 }
 
 .hero__title {
-  color: var(--color-blanco);
-  font-size: clamp(2rem, 7vw, 4rem);
-  max-width: 18ch;
-  text-shadow: 0 4px 24px rgba(0, 0, 0, .35);
-  margin-bottom: 1.25rem;
+  color: var(--color-text-inverse);
+  font-size: var(--font-size-h1);
+  font-weight: var(--font-weight-normal);
+  letter-spacing: var(--letter-spacing-tight);
+  max-width: 20ch;
+  margin-bottom: 1.75rem;
 }
 
 .hero__lead {
-  color: color-mix(in srgb, var(--color-crema) 92%, transparent);
-  font-size: clamp(1rem, 2vw, 1.2rem);
-  max-width: 44ch;
-  margin: 0 auto 2rem;
-  line-height: 1.7;
+  color: rgba(255, 255, 255, .88);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-light);
+  max-width: 48ch;
+  margin: 0 auto var(--spacing-5);
+  line-height: var(--line-height-relaxed);
 }
 
 .hero__actions {
@@ -79,36 +109,103 @@
   gap: 1rem;
 }
 
-/* Flechas y paginación de Swiper, con la paleta de marca */
+/* ---------- Navegación del Swiper ----------
+   Chevrones propios de trazo 1.5, en vez del glifo de la fuente swiper-icons
+   (que llega por CDN y cuyo grosor no se puede controlar).
+
+   Van por mask-image, NO por background-image: un SVG en data-URI usado como
+   background es un documento aparte y no hereda el color del host, así que
+   un stroke="currentColor" ahí dentro saldría negro y el :hover no pintaría
+   nada. Con mask, el color lo pone background-color y currentColor sí
+   funciona. */
+
 .hero-swiper .swiper-button-prev,
 .hero-swiper .swiper-button-next {
-  color: var(--color-blanco);
-  background: color-mix(in srgb, var(--color-madera-oscura) 45%, transparent);
-  width: 3rem;
-  height: 3rem;
-  border-radius: 50%;
-  backdrop-filter: blur(3px);
+  color: var(--color-text-inverse);
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, .4);
+  border-radius: 0;
+  width: 3.25rem;
+  height: 3.25rem;
+  opacity: .75;
+  transition: opacity var(--duration-normal) var(--ease-in-out),
+              color var(--duration-normal) var(--ease-in-out),
+              border-color var(--duration-slow) var(--ease-in-out),
+              background-color var(--duration-slow) var(--ease-in-out);
+}
+
+/* Swiper v12 ya NO dibuja la flecha con un glifo en ::after: inyecta un
+   <svg class="swiper-navigation-icon"> real dentro del botón, con una cuña
+   rellena. Hay que ocultar ese nodo — con solo neutralizar ::after (la
+   receta de versiones antiguas) se acaba viendo un chevrón doble. Se
+   mantienen las dos reglas para cubrir ambas versiones. */
+.hero-swiper .swiper-button-prev .swiper-navigation-icon,
+.hero-swiper .swiper-button-next .swiper-navigation-icon {
+  display: none;
 }
 
 .hero-swiper .swiper-button-prev::after,
 .hero-swiper .swiper-button-next::after {
-  font-size: 1.1rem;
-  font-weight: 900;
+  display: none;
 }
 
+.hero-swiper .swiper-button-prev::before,
+.hero-swiper .swiper-button-next::before {
+  content: "";
+  width: 1.5rem;
+  height: 1.5rem;
+  background-color: currentColor;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: 1.5rem;
+  mask-size: 1.5rem;
+}
+
+.hero-swiper .swiper-button-prev::before {
+  -webkit-mask-image: var(--chevron-left);
+  mask-image: var(--chevron-left);
+}
+
+.hero-swiper .swiper-button-next::before {
+  -webkit-mask-image: var(--chevron-right);
+  mask-image: var(--chevron-right);
+}
+
+.hero-swiper .swiper-button-prev:hover,
+.hero-swiper .swiper-button-next:hover {
+  opacity: 1;
+  color: var(--color-accent-gold);
+  border-color: var(--color-text-inverse);
+  background: rgba(255, 255, 255, .1);
+}
+
+/* ---------- Paginación ---------- */
+
 .hero-swiper .swiper-pagination-bullet {
-  background: var(--color-crema);
-  opacity: .6;
-  width: .55rem;
-  height: .55rem;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-text-inverse);
+  opacity: .4;
+  transition: opacity var(--duration-normal) var(--ease-in-out),
+              background-color var(--duration-normal) var(--ease-in-out),
+              transform var(--duration-normal) var(--ease-in-out);
+}
+
+.hero-swiper .swiper-pagination-bullet:hover {
+  opacity: .8;
+  background: var(--color-accent-gold);
 }
 
 .hero-swiper .swiper-pagination-bullet-active {
   opacity: 1;
-  background: var(--color-terracota);
+  background: var(--color-accent-gold);
+  transform: scale(1.2);
 }
 
-@media (max-width: 767px) {
+@media screen and (max-width: 767px) {
   .hero-swiper .swiper-button-prev,
   .hero-swiper .swiper-button-next {
     display: none;
@@ -124,34 +221,39 @@
 .sobre__grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 2.5rem;
+  gap: var(--section-gap);
   align-items: center;
 }
 
 .sobre__info {
   display: flex;
   flex-wrap: wrap;
-  gap: 1.5rem;
-  margin-top: 1.75rem;
+  gap: var(--spacing-4);
+  margin-top: var(--spacing-5);
+  padding-top: var(--spacing-4);
+  border-top: var(--hairline);
 }
 
 .sobre__info-item {
   display: flex;
   align-items: center;
   gap: .75rem;
-  font-weight: 700;
-  color: var(--color-madera-oscura);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--letter-spacing-extra);
+  text-transform: uppercase;
+  color: var(--color-text-primary);
 }
 
 .sobre__info-item i {
-  color: var(--color-terracota);
-  font-size: 1.3rem;
+  color: var(--color-accent-gold-text);
+  font-size: 1.2rem;
 }
 
-@media (min-width: 768px) {
+@media screen and (min-width: 768px) {
   .sobre__grid {
     grid-template-columns: 1fr 1fr;
-    gap: 3.5rem;
+    gap: var(--spacing-8);
   }
 }
 
@@ -164,17 +266,17 @@
 .cabanas__grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1.75rem;
-  margin-top: 2.5rem;
+  gap: var(--gap-grid);
+  margin-top: var(--section-gap);
 }
 
-@media (min-width: 768px) {
+@media screen and (min-width: 768px) {
   .cabanas__grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
-@media (min-width: 1280px) {
+@media screen and (min-width: 1280px) {
   .cabanas__grid {
     grid-template-columns: repeat(3, 1fr);
   }
@@ -189,17 +291,18 @@
 .actividades__grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 2rem;
-  margin-top: 2.5rem;
+  gap: var(--spacing-5);
+  margin-top: var(--section-gap);
 }
 
-@media (min-width: 600px) {
+@media screen and (min-width: 600px) {
   .actividades__grid {
     grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-6) var(--gap-grid);
   }
 }
 
-@media (min-width: 1280px) {
+@media screen and (min-width: 1280px) {
   .actividades__grid {
     grid-template-columns: repeat(4, 1fr);
   }
@@ -209,66 +312,128 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 1rem;
+  gap: 1.25rem;
+  padding-top: var(--spacing-3);
+  border-top: var(--hairline);
 }
 
 .actividad__title {
-  font-size: 1.15rem;
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-normal);
 }
 
 .actividad__text {
-  color: var(--color-texto-muted);
-  font-size: .95rem;
-  line-height: 1.6;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-light);
+  line-height: var(--line-height-relaxed);
 }
 
-/* ---------- Galería ---------- */
+/* ---------- Experiencias (editorial, 2 columnas) ---------- */
 
-.galeria {
+.experiences-section {
   padding-block: var(--section-padding);
 }
 
-.galeria__grid {
+.experiences-container {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: .85rem;
-  margin-top: 2.5rem;
+  grid-template-columns: 1fr;
+  gap: var(--gap-grid);
+  margin-top: var(--section-gap);
 }
 
-.galeria__item {
-  border-radius: var(--radius-md);
+@media screen and (min-width: 768px) {
+  .experiences-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.experience-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-bg-primary);
+  border: var(--hairline);
   overflow: hidden;
-  box-shadow: var(--shadow-sm);
+  transition: border-color var(--duration-slow) var(--ease-in-out);
 }
 
-.galeria__img {
+.experience-card:hover {
+  border-color: var(--color-accent-gold);
+}
+
+.experience-image {
+  overflow: hidden;
+}
+
+/* aspect-ratio en vez de altura fija: a dos columnas, una altura de 280px
+   da ~2:1 en escritorio pero ~1.4:1 en móvil, así que el recorte de la foto
+   cambia en cada breakpoint — justo lo que un ratio consistente evita. */
+.experience-image img {
+  display: block;
   width: 100%;
-  height: 100%;
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 16 / 9;
   object-fit: cover;
-  transition: transform var(--transition-medium);
+  transition: opacity var(--duration-slow) var(--ease-in-out);
 }
 
-.galeria__item:hover .galeria__img {
-  transform: scale(1.06);
+.experience-card:hover .experience-image img {
+  opacity: .9;
 }
 
-@media (min-width: 768px) {
-  .galeria__grid {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.1rem;
-  }
-
-  .galeria__item:first-child {
-    grid-column: span 2;
-    grid-row: span 2;
-  }
+.experience-content {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  padding: var(--card-padding);
 }
 
-@media (min-width: 1280px) {
-  .galeria__grid {
-    grid-template-columns: repeat(4, 1fr);
-  }
+.experience-title {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-normal);
+  margin-bottom: .6rem;
+}
+
+.experience-location {
+  font-family: var(--font-sans);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--letter-spacing-extra);
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+  margin-bottom: 1.25rem;
+}
+
+/* flex-grow alinea los CTA de todas las tarjetas de una fila, por muy
+   desigual que sea el largo de las descripciones. */
+.experience-description {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-light);
+  line-height: var(--line-height-relaxed);
+  color: var(--color-text-secondary);
+  margin-bottom: 1.75rem;
+  flex-grow: 1;
+}
+
+/* El oro puro da 2.10:1 sobre blanco y no puede pintar texto: se queda en
+   el filete, y la palabra usa la variante legible (4.99:1). */
+.experience-cta {
+  align-self: flex-start;
+  font-family: var(--font-sans);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-spacing-extra);
+  text-transform: uppercase;
+  color: var(--color-text-primary);
+  text-decoration: none;
+  padding-bottom: .35rem;
+  border-bottom: 1px solid var(--color-text-primary);
+  transition: color var(--duration-slow) var(--ease-in-out),
+              border-color var(--duration-slow) var(--ease-in-out);
+}
+
+.experience-cta:hover {
+  color: var(--color-accent-gold-text);
+  border-color: var(--color-accent-gold);
 }
 
 /* ---------- Cómo llegar ---------- */
@@ -280,70 +445,99 @@
 .mapa__grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 2rem;
+  gap: var(--section-gap);
   align-items: start;
 }
 
-@media (min-width: 768px) {
+@media screen and (min-width: 768px) {
   .mapa__grid {
     grid-template-columns: .9fr 1.1fr;
-    gap: 3rem;
+    gap: var(--spacing-8);
   }
 }
 
 .mapa__info-card {
   display: flex;
   align-items: flex-start;
-  gap: 1rem;
-  background: var(--color-blanco);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-sm);
-  padding: 1.5rem;
-  margin-top: 1.25rem;
+  gap: 1.25rem;
+  background: var(--color-bg-primary);
+  border: var(--hairline);
+  padding: var(--card-padding);
+  margin-top: var(--spacing-4);
 }
 
 .mapa__info-card h3 {
-  font-size: 1.05rem;
-  margin-bottom: .3rem;
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-normal);
+  margin-bottom: .5rem;
 }
 
 .mapa__frame {
   width: 100%;
-  height: 320px;
-  border: 0;
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-md);
+  height: 340px;
+  border: var(--hairline);
+  filter: saturate(.8);
 }
 
-@media (min-width: 768px) {
+@media screen and (min-width: 768px) {
   .mapa__frame {
-    height: 420px;
+    height: 480px;
   }
 }
 
 /* ---------- Reservas / contacto ---------- */
 
+/* El footer comparte este mismo charcoal: sin recortar el padding inferior,
+   ambos paddings se suman en un vacío sin límite visible. */
 .contacto {
-  padding-block: var(--section-padding);
-  background: var(--color-madera-oscura);
-  color: var(--color-crema);
+  padding-block: var(--section-padding) calc(var(--section-padding) * .55);
+  background: var(--color-bg-dark);
+  color: var(--color-text-inverse);
   text-align: center;
 }
 
 .contacto .section-eyebrow {
-  color: var(--color-terracota);
+  justify-content: center;
+  color: var(--color-accent-gold);
+}
+
+.contacto .section-eyebrow::before,
+.contacto .section-eyebrow::after {
+  content: "";
+  width: 2.5rem;
+  height: 1px;
+  background: var(--color-accent-gold);
+  flex-shrink: 0;
 }
 
 .contacto .section-heading {
-  color: var(--color-crema);
+  color: var(--color-text-inverse);
+  max-width: 24ch;
+  margin-inline: auto;
+}
+
+/* .btn--primary es charcoal sólido: sobre esta sección, que es del mismo
+   charcoal, el botón desaparecía y solo quedaba el texto flotando. Aquí se
+   invierte. El oro del hover da 8.3:1 con el texto near-black. */
+.contacto .btn--primary {
+  background: var(--color-bg-primary);
+  border-color: var(--color-bg-primary);
+  color: var(--color-text-primary);
+}
+
+.contacto .btn--primary:hover {
+  background: var(--color-accent-gold);
+  border-color: var(--color-accent-gold);
+  color: var(--color-text-primary);
 }
 
 .contacto__lead {
-  color: color-mix(in srgb, var(--color-crema) 85%, transparent);
-  max-width: 50ch;
-  margin: 0 auto 2rem;
-  font-size: 1.05rem;
-  line-height: 1.7;
+  color: rgba(255, 255, 255, .8);
+  max-width: 54ch;
+  margin: 0 auto var(--spacing-5);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-light);
+  line-height: var(--line-height-relaxed);
 }
 
 .contacto__methods {
@@ -351,27 +545,33 @@
   flex-wrap: wrap;
   justify-content: center;
   gap: 1rem;
-  margin-top: 2rem;
+  margin-top: var(--spacing-7);
+  padding-top: var(--spacing-5);
+  border-top: 1px solid var(--color-border-inverse);
 }
 
 .contacto__method {
   display: inline-flex;
   align-items: center;
-  gap: .6rem;
-  padding: .85rem 1.5rem;
-  border-radius: var(--radius-pill);
-  background: color-mix(in srgb, var(--color-crema) 10%, transparent);
-  color: var(--color-crema);
+  gap: .75rem;
+  padding: var(--btn-padding-y) var(--btn-padding-x);
+  border: 1px solid var(--color-border-inverse);
+  background: transparent;
+  color: var(--color-text-inverse);
   text-decoration: none;
-  font-weight: 700;
-  transition: background-color var(--transition-fast);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--letter-spacing-normal);
+  transition: border-color var(--duration-slow) var(--ease-in-out),
+              background-color var(--duration-slow) var(--ease-in-out);
 }
 
 .contacto__method:hover {
-  background: color-mix(in srgb, var(--color-crema) 18%, transparent);
+  border-color: var(--color-accent-gold);
+  background: rgba(255, 255, 255, .06);
 }
 
 .contacto__method i {
-  color: var(--color-terracota);
-  font-size: 1.2rem;
+  color: var(--color-accent-gold);
+  font-size: 1.15rem;
 }

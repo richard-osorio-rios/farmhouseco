@@ -3,43 +3,43 @@
    ========================================================================= */
 
 .reservar-hero {
-  padding-block: calc(var(--header-height) + 3rem) 2rem;
+  padding-block: calc(var(--header-height) + var(--spacing-6)) var(--spacing-4);
 }
 
 .reservar-form-section {
-  padding-block: 1rem 5rem;
+  padding-block: var(--spacing-2) var(--spacing-12);
 }
 
 .reservar-form-section__grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 2.5rem;
+  gap: var(--section-gap);
   align-items: start;
 }
 
-@media (min-width: 900px) {
+@media screen and (min-width: 900px) {
   .reservar-form-section__grid {
     grid-template-columns: 1.4fr 1fr;
+    gap: var(--spacing-8);
   }
 }
 
 .reservar-form {
-  background: var(--color-blanco);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-sm);
-  padding: clamp(1.5rem, 4vw, 2.5rem);
+  background: var(--color-bg-primary);
+  border: var(--hairline);
+  padding: clamp(1.5rem, 4vw, var(--card-padding));
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
+  gap: var(--spacing-3);
 }
 
 .reservar-form__row {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1.25rem;
+  gap: var(--spacing-3);
 }
 
-@media (min-width: 560px) {
+@media screen and (min-width: 560px) {
   .reservar-form__row {
     grid-template-columns: 1fr 1fr;
   }
@@ -48,71 +48,93 @@
 .reservar-form__field {
   display: flex;
   flex-direction: column;
-  gap: .4rem;
+  gap: .6rem;
 }
 
 .form-label {
-  font-size: .85rem;
-  font-weight: 700;
-  color: var(--color-madera-oscura);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-spacing-extra);
+  text-transform: uppercase;
+  color: var(--color-text-primary);
 }
 
+/* Borde de 1px sin radio: el campo se lee como una línea, no como una caja.
+   font-size 16px evita el zoom automático al enfocar en iOS. */
 .form-input {
   width: 100%;
   min-height: 3rem;
-  padding: 0 1rem;
-  border: 2px solid var(--color-crema-oscuro);
-  border-radius: var(--radius-sm);
-  background: var(--color-crema);
-  color: var(--color-texto);
-  font-family: var(--font-body);
-  font-size: 1rem;
+  padding: var(--input-padding-y) var(--input-padding-x);
+  border: var(--input-border-width) solid var(--input-border-color);
+  border-radius: var(--input-border-radius);
+  background: var(--input-bg);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--input-font-size);
   box-sizing: border-box;
-  transition: border-color var(--transition-fast);
+  transition: border-color var(--duration-normal) var(--ease-in-out);
+}
+
+.form-input::placeholder {
+  color: var(--color-text-light);
 }
 
 textarea.form-input {
-  min-height: 6rem;
-  padding-block: .75rem;
+  min-height: 6.5rem;
+  line-height: var(--line-height-normal);
   resize: vertical;
 }
 
+.form-input:hover {
+  border-color: var(--color-accent-earth);
+}
+
 .form-input:focus-visible {
-  border-color: var(--color-terracota);
+  border-color: var(--input-border-focus);
   outline: none;
 }
 
 .reservar-form__submit {
-  margin-top: .5rem;
+  margin-top: var(--spacing-1);
   width: 100%;
 }
 
 .form-feedback {
-  padding: 1rem 1.25rem;
-  border-radius: var(--radius-sm);
-  background: color-mix(in srgb, var(--color-verde-bosque) 14%, transparent);
-  color: var(--color-verde-bosque);
-  font-weight: 700;
-  font-size: .95rem;
+  padding: var(--spacing-2) var(--spacing-3);
+  border: 1px solid var(--color-accent-earth);
+  background: var(--color-bg-tertiary);
+  color: var(--color-text-primary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
 }
 
 .form-feedback--error {
-  background: color-mix(in srgb, crimson 12%, transparent);
+  border-color: #8a1f1f;
+  background: rgba(138, 31, 31, .05);
   color: #8a1f1f;
 }
 
 .reservar-aside {
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
+  gap: var(--spacing-3);
+}
+
+/* .mapa__info-card trae margen superior para su uso en "Cómo llegar";
+   aquí el espaciado lo da el gap del aside. */
+.reservar-aside .mapa__info-card {
+  margin-top: 0;
 }
 
 .reservar-aside .mapa__info-card a {
-  color: var(--color-terracota);
-  font-weight: 700;
-  text-decoration: none;
+  color: var(--color-accent-gold-text);
+  font-weight: var(--font-weight-medium);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  text-decoration-color: var(--color-accent-gold);
+  transition: color var(--duration-normal) var(--ease-in-out);
 }
 
 .reservar-aside .mapa__info-card a:hover {
-  text-decoration: underline;
+  color: var(--color-accent-gold-deep);
 }

@@ -17,12 +17,13 @@ const NAV_LINKS = [
   { label: 'Nosotros', hash: '#sobre' },
   { label: 'Cabañas', hash: '#cabanas' },
   { label: 'Actividades', hash: '#actividades' },
-  { label: 'Galería', hash: '#galeria' },
+  { label: 'Experiencias', hash: '#galeria' },
   { label: 'Cómo llegar', hash: '#como-llegar' },
 ];
 
 export default function Header({ variant = 'home' }: HeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const sectionPrefix = variant === 'home' ? '' : '/';
   const menuToggleRef = useRef<HTMLButtonElement>(null);
 
@@ -40,8 +41,20 @@ export default function Header({ variant = 'home' }: HeaderProps) {
     return () => document.removeEventListener('keydown', onKeyDown);
   }, [menuOpen]);
 
+  // Filete inferior del header: solo cuando la página se ha despegado del
+  // inicio. Sobre la foto del hero un borde recortaría la imagen.
+  useEffect(() => {
+    const sync = () => setScrolled(window.scrollY > 8);
+    sync();
+    window.addEventListener('scroll', sync, { passive: true });
+    return () => window.removeEventListener('scroll', sync);
+  }, []);
+
   return (
-    <header className={`header${menuOpen ? ' header--menu-open' : ''}`} id="header">
+    <header
+      className={`header${menuOpen ? ' header--menu-open' : ''}${scrolled ? ' header--scrolled' : ''}`}
+      id="header"
+    >
       <div className="container header__inner">
         <Link href="/" className="header__logo">
           FarmHouseCo
@@ -95,7 +108,7 @@ export default function Header({ variant = 'home' }: HeaderProps) {
             aria-label="Abrir menú de navegación"
             aria-expanded={menuOpen}
             aria-controls="nav"
-            onClick={() => setMenuOpen(true)}
+            onClick={() => setMenuOpen((abierto) => !abierto)}
           >
             <i className="bi bi-list" aria-hidden="true"></i>
           </button>

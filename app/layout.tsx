@@ -1,21 +1,20 @@
 import type { Metadata } from 'next';
-import { Fraunces, Nunito_Sans } from 'next/font/google';
+import { Playfair_Display, Inter } from 'next/font/google';
 import './globals.css';
 import { SITE_URL } from '@/lib/site';
 
-// next/font — reemplaza los <link> a Google Fonts por CDN del proyecto
-// original (Fraunces:opsz,wght@9..144,600;9..144,700;9..144,900 +
-// Nunito+Sans:wght@400;600;700;800). Ambas son fuentes variables, así que
-// se cargan sin `weight` fijo para conservar el mismo rango de pesos.
-const fraunces = Fraunces({
+// next/font auto-hospeda las fuentes: no hay petición a Google en tiempo de
+// ejecución ni FOUT. Ambas son variables, así que se cargan sin `weight`
+// fijo y conservan todo el rango que usa el sistema (400-700 / 300-700).
+const playfair = Playfair_Display({
   subsets: ['latin'],
-  variable: '--font-fraunces',
+  variable: '--font-playfair',
   display: 'swap',
 });
 
-const nunitoSans = Nunito_Sans({
+const inter = Inter({
   subsets: ['latin'],
-  variable: '--font-nunito-sans',
+  variable: '--font-inter',
   display: 'swap',
 });
 
@@ -43,14 +42,11 @@ export const metadata: Metadata = {
     description: 'Tu próxima experiencia en las montañas comienza aquí. A 3 horas de Lima.',
     images: [`${SITE_URL}/img/hero/hero-01.jpg`],
   },
-  icons: {
-    icon: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8F%94%EF%B8%8F%3C/text%3E%3C/svg%3E",
-  },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="es" className={`${fraunces.variable} ${nunitoSans.variable}`}>
+    <html lang="es" className={`${playfair.variable} ${inter.variable}`}>
       <body>{children}</body>
     </html>
   );

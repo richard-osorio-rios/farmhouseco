@@ -14,12 +14,14 @@ html {
 
 body {
   margin: 0;
-  background: var(--color-crema);
-  color: var(--color-texto);
-  font-family: var(--font-body);
-  font-size: 1rem;
-  line-height: 1.65;
+  background: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-normal);
+  line-height: var(--line-height-normal);
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 img {
@@ -37,11 +39,14 @@ ul {
   list-style: none;
 }
 
+/* Serif de display en peso medio: la jerarquía la da el tamaño y el aire,
+   no el grosor. */
 h1, h2, h3, h4 {
-  font-family: var(--font-heading);
-  font-weight: 700;
-  color: var(--color-madera-oscura);
-  line-height: 1.2;
+  font-family: var(--font-serif);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+  line-height: var(--line-height-tight);
+  letter-spacing: var(--letter-spacing-tight);
   margin: 0;
 }
 
@@ -50,13 +55,13 @@ p {
 }
 
 ::selection {
-  background: var(--color-terracota);
-  color: var(--color-texto-inverso);
+  background: var(--color-text-primary);
+  color: var(--color-text-inverse);
 }
 
 :focus-visible {
-  outline: 3px solid var(--color-terracota);
-  outline-offset: 2px;
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -71,7 +76,7 @@ p {
 /* ---------- Layout compartido ---------- */
 
 .container {
-  max-width: var(--container-max);
+  max-width: var(--container-max-width);
   margin-inline: auto;
   padding-inline: var(--container-padding);
 }
@@ -80,31 +85,69 @@ p {
   padding-block: var(--section-padding);
 }
 
+/* ---------- Cabeceras de sección ----------
+   Versalitas con tracking amplio + filete: el marcador visual del registro
+   hospitality. El oro va en su variante legible (4.99:1); el oro puro
+   #D4AF37 solo aparece en el filete, que no es texto. */
+
 .section-eyebrow {
-  display: inline-block;
-  margin: 0 0 .75rem;
-  font-family: var(--font-body);
-  font-size: .82rem;
-  font-weight: 800;
-  letter-spacing: .08em;
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 0 0 1.25rem;
+  font-family: var(--font-sans);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-spacing-extra);
   text-transform: uppercase;
-  color: var(--color-terracota);
+  color: var(--color-accent-gold-text);
+}
+
+.section-eyebrow::before {
+  content: "";
+  width: 2.5rem;
+  height: 1px;
+  background: var(--color-accent-gold);
+  flex-shrink: 0;
+}
+
+/* Centrado: el filete se duplica para no romper la simetría */
+.text-center .section-eyebrow::after {
+  content: "";
+  width: 2.5rem;
+  height: 1px;
+  background: var(--color-accent-gold);
+  flex-shrink: 0;
 }
 
 .section-heading {
-  font-size: clamp(1.75rem, 4vw, 2.5rem);
-  margin: 0 0 1rem;
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-normal);
+  margin: 0 0 1.5rem;
+  max-width: 22ch;
+}
+
+.text-center .section-heading,
+.section-heading.mx-auto {
+  max-width: 26ch;
+  margin-inline: auto;
 }
 
 .section-lead {
-  font-size: clamp(1rem, 1.5vw, 1.1rem);
-  color: var(--color-texto-muted);
-  line-height: 1.75;
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-light);
+  color: var(--color-text-secondary);
+  line-height: var(--line-height-relaxed);
   max-width: 60ch;
 }
 
 .text-center {
   text-align: center;
+}
+
+/* El eyebrow es inline-flex: sin esto no se centra dentro de .text-center */
+.text-center .section-eyebrow {
+  justify-content: center;
 }
 
 .mx-auto {
@@ -129,35 +172,35 @@ p {
 
 .skip-link {
   position: absolute;
-  top: -3.5rem;
+  top: -4rem;
   left: 1rem;
-  z-index: 1000;
-  background: var(--color-terracota);
-  color: var(--color-texto-inverso);
-  padding: .75rem 1.25rem;
-  border-radius: var(--radius-sm);
-  font-weight: 800;
+  z-index: var(--z-notification);
+  background: var(--color-bg-dark);
+  color: var(--color-text-inverse);
+  padding: var(--btn-padding-y) var(--btn-padding-x);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-spacing-extra);
+  text-transform: uppercase;
   text-decoration: none;
-  transition: top var(--transition-fast);
+  transition: top var(--duration-normal) var(--ease-in-out);
 }
 
 .skip-link:focus-visible {
   top: 1rem;
 }
 
-/* Textura sutil de grano de papel, vía SVG inline (sin imágenes pesadas) */
+/* ---------- Bandas de sección alterna ----------
+   La clase existe en el HTML desde el sistema anterior (era una textura de
+   grano). En diseño plano su función es solo dar ritmo alternando el fondo. */
+
 .texture-paper {
-  position: relative;
-  background-image:
-    linear-gradient(var(--color-crema), var(--color-crema)),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
-  background-blend-mode: normal;
+  background: var(--color-bg-secondary);
 }
 
 .texture-paper--oscuro {
-  background-image:
-    linear-gradient(var(--color-madera-oscura), var(--color-madera-oscura)),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n2'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n2)' opacity='0.06'/%3E%3C/svg%3E");
+  background: var(--color-bg-dark);
+  color: var(--color-text-inverse);
 }
 
 /* ---------- Placeholder de dato pendiente de confirmar ---------- */
@@ -165,12 +208,13 @@ p {
 .confirmar {
   display: inline-flex;
   align-items: center;
-  gap: .35rem;
-  padding: .1rem .55rem;
-  border-radius: var(--radius-sm);
-  background: color-mix(in srgb, var(--color-terracota) 14%, transparent);
-  color: var(--color-terracota-oscura);
-  font-size: .82em;
-  font-weight: 700;
-  white-space: nowrap;
+  gap: .4rem;
+  max-width: 100%;
+  padding: .15rem .6rem;
+  border: 1px solid var(--color-border-dark);
+  background: var(--color-bg-tertiary);
+  color: var(--color-accent-gold-text);
+  font-size: .8em;
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-spacing-tight);
 }

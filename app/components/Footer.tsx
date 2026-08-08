@@ -13,7 +13,7 @@ const FOOTER_LINKS = [
   { label: 'Nosotros', hash: '#sobre' },
   { label: 'Cabañas', hash: '#cabanas' },
   { label: 'Actividades', hash: '#actividades' },
-  { label: 'Galería', hash: '#galeria' },
+  { label: 'Experiencias', hash: '#galeria' },
 ];
 
 export default function Footer({ variant = 'home' }: FooterProps) {

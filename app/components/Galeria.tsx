@@ -1,32 +1,72 @@
-// Migrado 1:1 desde la sección #galeria de farmhouseco/index.html.
+// Sección de experiencias en rejilla editorial de dos columnas.
+// El id sigue siendo "galeria": lo referencian los enlaces de Header y Footer.
+// Componente de servidor — no hay estado ni eventos, así que no lleva
+// 'use client' y se renderiza en el servidor.
 
 import Image from 'next/image';
 
-const GALERIA = [
-  { src: '/img/galeria/galeria-01.jpg', alt: 'Laguna andina entre montañas' },
-  { src: '/img/galeria/galeria-02.jpg', alt: 'Cabaña de madera en la montaña' },
-  { src: '/img/galeria/galeria-03.jpg', alt: 'Laguna con neblina en los Andes' },
-  { src: '/img/galeria/galeria-04.jpg', alt: 'Montaña de colores en los Andes' },
-  { src: '/img/galeria/galeria-05.jpg', alt: 'Río rodeado de bosque de pinos' },
-  { src: '/img/galeria/galeria-06.jpg', alt: 'Río de montaña con rocas' },
-  { src: '/img/galeria/galeria-07.jpg', alt: 'Fogata encendida de noche' },
-  { src: '/img/galeria/galeria-08.jpg', alt: 'Cabaña rústica en valle verde con montañas nevadas' },
+type Experiencia = {
+  src: string;
+  alt: string;
+  titulo: string;
+  descripcion: string;
+};
+
+const EXPERIENCIAS: Experiencia[] = [
+  {
+    src: '/img/galeria/galeria-01.jpg',
+    alt: 'Laguna andina entre montañas',
+    titulo: 'Senderos de montaña',
+    descripcion:
+      'Rutas que atraviesan quebradas y miradores naturales, con caminatas cortas para hacer en familia y trayectos más largos para quienes buscan altura. Siempre con el silencio de la sierra limeña de fondo.',
+  },
+  {
+    src: '/img/galeria/galeria-06.jpg',
+    alt: 'Río de montaña con rocas',
+    titulo: 'El río',
+    descripcion:
+      'El río de la zona marca el ritmo de la tarde: un sitio para refrescarse, sentarse a conversar o simplemente escuchar el agua correr entre las piedras después de una caminata.',
+  },
+  {
+    src: '/img/galeria/galeria-07.jpg',
+    alt: 'Fogata encendida de noche',
+    titulo: 'Fogata bajo las estrellas',
+    descripcion:
+      'Al caer la noche el fuego se convierte en el punto de reunión. Lejos de la contaminación lumínica de Lima, el cielo estrellado se ve como pocas veces.',
+  },
+  {
+    src: '/img/galeria/galeria-03.jpg',
+    alt: 'Laguna con neblina en los Andes',
+    titulo: 'Desconexión',
+    descripcion:
+      'Sin el ruido ni las prisas de la ciudad, aquí el tiempo corre distinto: aire puro y espacio de sobra para leer, descansar o no hacer nada en absoluto.',
+  },
 ];
 
 export default function Galeria() {
   return (
-    <section className="galeria" id="galeria">
+    <section className="experiences-section" id="galeria">
       <div className="container">
-        <p className="section-eyebrow">Galería</p>
+        <p className="section-eyebrow">Experiencias</p>
         <h2 className="section-heading">Un vistazo a FarmHouseCo</h2>
+      </div>
 
-        <div className="galeria__grid">
-          {GALERIA.map((img) => (
-            <div className="galeria__item" key={img.src}>
-              <Image className="galeria__img" src={img.src} alt={img.alt} width={480} height={480} loading="lazy" />
+      <div className="container experiences-container">
+        {EXPERIENCIAS.map((exp) => (
+          <article className="experience-card" key={exp.src}>
+            <div className="experience-image">
+              <Image src={exp.src} alt={exp.alt} width={800} height={450} loading="lazy" />
             </div>
-          ))}
-        </div>
+            <div className="experience-content">
+              <h3 className="experience-title">{exp.titulo}</h3>
+              <p className="experience-location">Canta &middot; Obrajillo</p>
+              <p className="experience-description">{exp.descripcion}</p>
+              <a href="/reservar" className="experience-cta">
+                Consultar
+              </a>
+            </div>
+          </article>
+        ))}
       </div>
     </section>
   );
